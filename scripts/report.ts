@@ -24,11 +24,13 @@ console.log(`\nthe chain in the play, fire 5 m, visibility 100 km`);
 AESCHYLUS.slice(1).forEach((b, i) => console.log(`  ${leg(AESCHYLUS[i] as string, b)}`));
 console.log('\nother readings');
 for (const [a, b] of [
-  ['ida', 'lemnos-south'], ['lemnos-south', 'athos'], ['ida', 'athos'], ['athos', 'kandili'], ['kandili', 'messapion'], ['athos', 'skopelos'], ['skopelos', 'dirphys'],
+  ['ida', 'lemnos'], ['ida-west', 'lemnos-south'], ['ida', 'lemnos-south'], ['ida-west', 'athos'], ['lemnos-south', 'athos'], ['ida', 'athos'], ['athos', 'kandili'], ['kandili', 'messapion'], ['athos', 'skopelos'], ['skopelos', 'dirphys'],
   ['skopelos', 'kandili'], ['athos', 'messapion'], ['dirphys', 'kithairon'], ['kithairon', 'arachnaion'], ['arachnaion', 'mycenae'], ['geraneia', 'argos'], ['geraneia', 'mycenae'], ['dirphys', 'geraneia'],
 ] as const) console.log(`  ${leg(a, b)}`);
-const fromTroy = sight(terrain, { ...terrain.highestNear(TROY, 600) }, stationAt(terrain, 'ida'), DEFAULT_NIGHT);
-console.log(`  Troy > Ida: ${km(fromTroy.metres)} km, blocked ${fromTroy.blocked}, room ${fromTroy.room.toFixed(0)} m`);
+for (const id of ['ida', 'ida-west']) {
+  const fromTroy = sight(terrain, terrain.highestNear(TROY, 600), stationAt(terrain, id), DEFAULT_NIGHT);
+  console.log(`  Troy > ${id}: ${km(fromTroy.metres)} km, blocked ${fromTroy.blocked}, room ${fromTroy.room.toFixed(0)} m`);
+}
 
 console.log('\nhow clear must the air be? first broken leg by visibility (km) and fire (m)');
 const play = Chain.aeschylus(terrain);
@@ -47,7 +49,7 @@ console.log(`\nfewest fires, from ${all.length} summits`);
 for (const goal of ['argos', 'mycenae']) {
   for (const v of [30, 50, 100, 150, 250]) {
     const t0 = performance.now();
-    const r = fewestFires(terrain, stationAt(terrain, 'ida'), stationAt(terrain, goal), { ...DEFAULT_NIGHT, visibility: v * 1000 }, all);
+    const r = fewestFires(terrain, stationAt(terrain, 'ida-west'), stationAt(terrain, goal), { ...DEFAULT_NIGHT, visibility: v * 1000 }, all);
     console.log(`  to ${goal}, ${v} km: ${r ? `${r.stops.length} fires: ${r.stops.map((s) => `${s.lat.toFixed(3)},${s.lon.toFixed(3)} (${s.height} m)`).join(' > ')}` : 'no way'}  [${(performance.now() - t0).toFixed(0)} ms]`);
   }
 }

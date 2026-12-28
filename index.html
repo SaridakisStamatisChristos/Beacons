@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Beacons: could fire carry the news from Troy?</title>
+    <meta name="description" content="In Aeschylus's Agamemnon, a chain of mountain fires brings news of Troy's fall to Argos in one night. Light the first one on real terrain and see how far it gets." />
+    <meta name="theme-color" content="#13264a" />
+    <meta property="og:title" content="Beacons: could fire carry the news from Troy?" />
+    <meta property="og:description" content="Light the first fire on Mount Ida and watch the signal cross the Aegean, over real mountains and the real curve of the Earth." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#legs">Skip the map</a>
+    <main>
+      <section class="stage" aria-label="Map of the chain">
+        <header>
+          <h1>Beacons</h1>
+          <div class="zoom">
+            <button type="button" id="out" aria-label="Zoom out">−</button>
+            <button type="button" id="in" aria-label="Zoom in">+</button>
+            <button type="button" id="fit">Whole chain</button>
+          </div>
+        </header>
+        <canvas id="map" role="img" aria-label="The Aegean at night, with the chain of fires from Mount Ida to Argos. Every fire and leg is listed below."></canvas>
+        <p class="loading" id="loading">Raising the mountains…</p>
+        <div class="card" id="card" hidden></div>
+        <div class="dock">
+          <p id="verdict" role="status">Troy has fallen. Will Argos know by morning?</p>
+          <button type="button" class="main" id="light" disabled>Light the first fire</button>
+        </div>
+      </section>
+
+      <div class="page">
+        <section class="night" aria-label="The night">
+          <label for="fire">Size of the fires <output id="fire-says" for="fire"></output></label>
+          <input type="range" id="fire" min="1" max="12" step="0.5" />
+          <label for="air">Clearness of the air <output id="air-says" for="air"></output></label>
+          <input type="range" id="air" min="0" max="100" step="1" />
+        </section>
+
+        <section id="legs" tabindex="-1">
+          <h2 id="leg-title"></h2>
+          <div class="step">
+            <button type="button" id="prev">Previous leg</button>
+            <button type="button" id="next">Next leg</button>
+          </div>
+          <p id="leg-says"></p>
+          <figure>
+            <canvas id="eye" class="eye" role="img"></canvas>
+            <figcaption>What the watchman sees, with heights stretched five times.</figcaption>
+          </figure>
+          <figure>
+            <canvas id="side" class="side" role="img"></canvas>
+            <figcaption>The same leg from the side. The line of sight is drawn straight, so the sea swells with the curve of the Earth.</figcaption>
+          </figure>
+          <ol id="list"></ol>
+          <div class="actions">
+            <button type="button" id="aeschylus">Back to the play</button>
+            <button type="button" id="fewest">Find the fewest fires</button>
+            <button type="button" id="share">Copy a link to this chain</button>
+          </div>
+          <p id="status" role="status"></p>
+        </section>
+
+        <section id="found">
+          <h2>What the mountains say</h2>
+          <p>The play gives the news about an hour and a half to reach Argos, counting time to get each pile burning. It works, on a clear night, with fires about the size of a room. Three things decide it.</p>
+          <h3>The first fire has to be in the right place</h3>
+          <p>On the very summit of Ida it cannot be seen from Lemnos. The mountain’s own western shoulder hides it. Three kilometres west, on the shoulder itself, it can. Aeschylus says only “Ida”, so he is safe.</p>
+          <h3>The long leap from Athos is fine</h3>
+          <p>From Athos to Euboea is 175 kilometres, and scholars have doubted it. Nothing stands in the way: the line of sight clears the sea and the hills by more than a kilometre. What the leap needs is clean air.</p>
+          <h3>The palace must be at Argos</h3>
+          <p>Homer’s Agamemnon rules at Mycenae, but Arachnaion’s fire cannot be seen from there. The mountain just behind the citadel hides it. Aeschylus sets his play at Argos, which has a clear view.</p>
+          <p><button type="button" id="try-summit">Try the summit</button> <button type="button" id="try-mycenae">Try Mycenae</button></p>
+        </section>
+
+        <section id="torches">
+          <h2>Send your own message</h2>
+          <p>A beacon can say only one thing, agreed beforehand. Three centuries after Aeschylus, Polybius described a way to spell: raise one to five torches on the left for the row, and one to five on the right for the letter.</p>
+          <label for="text">Your message</label>
+          <input id="text" maxlength="60" autocomplete="off" value="Troy is ours" />
+          <p id="greek" lang="el"></p>
+          <canvas id="signal" class="signal" role="img"></canvas>
+          <button type="button" id="send">Send it</button>
+          <p id="torch-says"></p>
+        </section>
+
+        <section>
+          <h2>How this works</h2>
+          <p>The ground is a radar survey of the whole region from space, <a href="https://doi.org/10.5270/ESA-c5d3d65">Copernicus GLO-90</a>. Each square of about 185 by 145 metres keeps its highest point, so the terrain errs on the side of getting in the way. The Earth is round here, and air bends light along its curve a little, as it does on an ordinary day.</p>
+          <p>A fire’s light spreads out and is soaked up by haze, which is thickest near the sea. A leg counts as plain if the light passes the mark used for rating lighthouses, and as just visible down to a tenth of that. The size of a flame and its brightness are standard engineering estimates, and could be off by a factor of two or three. So trust the mountains more than the exact number of tonnes of wood.</p>
+          <p>Each pile is given 8 minutes to catch, then 2 minutes to be noticed if plain and 10 if just visible. Those are guesses.</p>
+          <p>Two of the names in the play cannot be placed for certain. The readings here follow Oliver Taplin’s “<a href="https://dionysusexmachina.it/wp-content/uploads/2018/12/52.pdf">Klytaimestra’s Beacons</a>” (2011), which also lists the rivals. Tap a fire to try them.</p>
+          <p class="fine" id="credit"></p>
+          <p><a href="https://github.com/SaridakisStamatisChristos/Beacons">Source and tests on GitHub</a></p>
+        </section>
+      </div>
+    </main>
+    <noscript>The fires need JavaScript to burn.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
