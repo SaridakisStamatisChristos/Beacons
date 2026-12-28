@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/ida.ts, .github/workflows/ida.yml]
+    paths: [scripts/ida.ts, scripts/glo30.ts, .github/workflows/ida.yml]
 
 permissions:
   contents: read
@@ -21,4 +21,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v6
+        with:
+          path: .cache/glo30
+          key: glo30-v1
       - run: npm run ida
