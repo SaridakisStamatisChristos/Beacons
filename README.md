@@ -10,7 +10,7 @@ On a clear night, with fires five metres wide, **it works**, in about an hour an
 
 | Leg | Distance | Clears the ground by | Looks like |
 |---|---|---|---|
-| Ida, west shoulder, to Lemnos | 152 km | 175 m | just visible |
+| Ida, west top, to Lemnos | 152 km | 175 m | just visible |
 | Lemnos to Athos | 67 km | 504 m | plain |
 | Athos to Dirphys | 175 km | 1,135 m | plain |
 | Dirphys to Messapion | 36 km | 1,076 m | plain |
@@ -21,7 +21,10 @@ On a clear night, with fires five metres wide, **it works**, in about an hour an
 
 *Five-metre fires, air clear to 100 km by day. The clearance leaves out the first and last 4 km, which are the slopes one is standing on.*
 
-- **Not from Ida's summit.** A shoulder 3 km to the west stands 28 m above the line of sight to Lemnos. From the shoulder itself, both Lemnos and Troy are in view. From the summit, neither is.
+- **It matters where on Ida.** The mountain has two tops 2.4 km apart, the western only about 5 m lower. The western one hides the true summit from Cape Plaka, the usual candidate for the "rock of Hermes", and from the high north-west of Lemnos. From the western top both are in view. The summit can still be seen from the island's southern hills.
+- **Cape Plaka works.** It is only about 55 m high, but it sees both Ida's west top and Athos.
+
+  These two points were checked on 30 m terrain (`npm run ida`). The 90 m grid behind the page is a little too coarse near the summit: it wrongly hides the southern hills as well, by 2 m.
 - **The leap from Athos is fine.** It has been doubted for its length, but nothing stands in the way. It needs clean air, not a taller mountain.
 - **It has to be Argos.** Homer puts Agamemnon at Mycenae, but the mountain behind Mycenae hides Arachnaion. Aeschylus moved the palace, and his chain needs it there. (Visitors on foot noticed this [more than a century ago](https://upload.wikimedia.org/wikipedia/commons/a/a1/The_Agamemnon_of_Aeschylus,_with_notes_and_a_metrical_table_%28IA_ag00amemnonofaeschaescrich%29.pdf).)
 - **Weather decides.** Five-metre fires need air clear to about 60 km. One-metre fires need more than 100 km.
@@ -48,7 +51,7 @@ Every claim above is a test in `tests/real.test.ts`, or a line printed by `npm r
 
 **Judgements, not measurements.** The brightness of a wood flame (5,000 cd/m²), the heat of the pile (1 MW/m²), the height at which haze thins (1.2 km), and the minutes to catch and to notice. The light could be off by a factor of two or three either way. The hills could not.
 
-**Where the names are.** From Athos to Arachnaion, after Oliver Taplin, "[Klytaimestra's Beacons](https://dionysusexmachina.it/wp-content/uploads/2018/12/52.pdf)", *Dionysus ex Machina* II (2011). For the first fire he prefers a lower hill nearer Troy to the heights of Ida; the shoulder is this project's own suggestion. Makistos and the mountain of the goats are guesses, and the rock of Hermes on Lemnos is unknown. The text also seems to have lost a line after Athos, which may have named one more island.
+**Where the names are.** From Athos to Arachnaion, after Oliver Taplin, "[Klytaimestra's Beacons](https://dionysusexmachina.it/wp-content/uploads/2018/12/52.pdf)", *Dionysus ex Machina* II (2011). For the first fire he prefers a lower hill nearer Troy to the heights of Ida; the west top is this project's own suggestion. Makistos and the mountain of the goats are guesses, and the rock of Hermes on Lemnos is unknown. The text also seems to have lost a line after Athos, which may have named one more island.
 
 ## Run it
 
@@ -60,6 +63,7 @@ npm run terrain    # fetch and build the terrain, about 80 MB of downloads, once
 npm run dev
 npm test
 npm run report     # what the terrain says, in numbers
+npm run ida        # Ida and Lemnos on 30 m terrain, about 500 MB of downloads, once
 npm run build
 npm run e2e        # browser tests; run `npx playwright install chromium` once first
 ```

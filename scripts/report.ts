@@ -24,7 +24,7 @@ console.log(`\nthe chain in the play, fire 5 m, visibility 100 km`);
 AESCHYLUS.slice(1).forEach((b, i) => console.log(`  ${leg(AESCHYLUS[i] as string, b)}`));
 console.log('\nother readings');
 for (const [a, b] of [
-  ['ida', 'lemnos'], ['ida-west', 'lemnos-south'], ['ida', 'lemnos-south'], ['ida-west', 'athos'], ['lemnos-south', 'athos'], ['ida', 'athos'], ['athos', 'kandili'], ['kandili', 'messapion'], ['athos', 'skopelos'], ['skopelos', 'dirphys'],
+  ['ida', 'lemnos'], ['ida', 'plaka'], ['ida-west', 'plaka'], ['plaka', 'athos'], ['ida-west', 'lemnos-south'], ['ida', 'lemnos-south'], ['ida-west', 'athos'], ['lemnos-south', 'athos'], ['ida', 'athos'], ['athos', 'kandili'], ['kandili', 'messapion'], ['athos', 'skopelos'], ['skopelos', 'dirphys'],
   ['skopelos', 'kandili'], ['athos', 'messapion'], ['dirphys', 'kithairon'], ['kithairon', 'arachnaion'], ['arachnaion', 'mycenae'], ['geraneia', 'argos'], ['geraneia', 'mycenae'], ['dirphys', 'geraneia'],
 ] as const) console.log(`  ${leg(a, b)}`);
 for (const id of ['ida', 'ida-west']) {

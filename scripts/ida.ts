@@ -2,7 +2,7 @@
  * The first relay of the play, on 30 m terrain: which parts of Lemnos can see a
  * fire on Ida and be seen from Athos? Run: npm run ida (downloads about 500 MB once).
  */
-import { distance } from '../src/geo/sphere.ts';
+import { EARTH_RADIUS, along, distance } from '../src/geo/sphere.ts';
 import type { Place } from '../src/geo/sphere.ts';
 import { GENEROUS, USUAL, height, highest, load, look, sees } from './glo30.ts';
 import type { High, Setup } from './glo30.ts';
@@ -63,7 +63,6 @@ const grid = new Int8Array(rows * cols).fill(-1);
 const athos = spots.Athos as High;
 let area = 0;
 const tally = new Map<number, number>();
-const best: Record<string, { h: number; p: Place }> = {};
 for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
   const q = { lat: Nn - (r + 0.5) * step, lon: W + (c + 0.5) * step };
   const h = height(q);
@@ -117,3 +116,19 @@ const troy = spots.Hisarlik as High;
 const both = hills.filter((h) => sees(h, troy)).map((h) => ({ h, sees: Object.entries(targets).filter(([, t]) => sees(h, t)).map(([n]) => n) })).filter((x) => x.sees.length);
 console.log(`  ${hills.length} hills tried, ${hills.filter((h) => sees(h, troy)).length} see Hisarlik, ${both.length} of those also see Lemnos`);
 for (const x of both.sort((a, b) => b.h.h - a.h.h).slice(0, 40)) console.log(`  ${x.h.h.toFixed(0)} m ${x.h.lat.toFixed(4)},${x.h.lon.toFixed(4)}, ${(distance(x.h, troy) / 1000).toFixed(1)} km from Troy, ${(distance(x.h, targets.Skopia as High) / 1000).toFixed(0)} km from Skopia: ${x.sees.join(' ')}`);
+
+console.log('\nPROFILE from the summit towards Cape Plaka tip, every 50 m: metres out, ground, line of sight (usual setup)');
+{
+  const plaka = spots['Cape Plaka tip'] as High;
+  const d = distance(summit, plaka);
+  const path = along(summit, plaka);
+  const [a, b] = [summit.h + USUAL.up, plaka.h + USUAL.eye];
+  const out: string[] = [];
+  for (let s = 0; s <= 5000; s += 50) out.push(`${s},${height(path(s / d)).toFixed(0)},${(a + ((b - a) * s) / d - ((s * (d - s)) / (2 * EARTH_RADIUS)) * (1 - USUAL.refraction)).toFixed(0)}`);
+  console.log(`PROFILE ${out.join(' ')}`);
+  console.log(`  west top lies ${distance(west, path(2400 / d)).toFixed(0)} m from this line at 2.4 km`);
+}
+console.log('\nHOW ROBUST: raise the summit alone, or lower the ridge alone, and look again at Cape Plaka and Skopia');
+for (const [name, q] of [['Cape Plaka tip', spots['Cape Plaka tip']], ['Cape Plaka highest', spots['Cape Plaka (NE), highest within 3 km']], ['Skopia', spots['Lemnos Skopia (NW)']]] as [string, High][]) {
+  for (let up = 0; up <= 60; up += 1) if (look(summit, q, { ...USUAL, up }).clearance >= 0) { console.log(`  ${name}: flame must stand ${up} m above the summit to be seen`); break; }
+}

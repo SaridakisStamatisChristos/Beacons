@@ -5,7 +5,7 @@ export interface Site extends Place {
   readonly id: string;
   readonly name: string;
   readonly greek: string;
-  /** Height on the map, metres, used to check the terrain. The shoulder of Ida has none, so its figure is read from the terrain itself. */
+  /** Height on the map, metres, used to check the terrain. For the west top of Ida and Cape Plaka it is read from 30 m terrain. */
   readonly height: number;
   readonly reach: number;
   readonly note: string;
@@ -17,10 +17,11 @@ const site = (id: string, name: string, greek: string, lat: number, lon: number,
   ({ id, name, greek, lat, lon, height, reach, note, group });
 
 export const SITES: readonly Site[] = [
-  site('ida-west', 'Ida, west shoulder', 'Ἴδη', 39.705, 26.83, 1750, 700, 'The play says only “Ida”. This shoulder, three kilometres west of the summit, looks out to Lemnos on one side and down to Troy on the other.', 'ida'),
-  site('ida', 'Ida, summit', 'Ἴδη', 39.703, 26.86, 1774, 2000, 'The very top. It looks like the obvious place for a fire, but its own western shoulder stands in the way of Lemnos.', 'ida'),
-  site('lemnos', 'Lemnos, north', 'Λῆμνος', 39.965, 25.1, 430, 6000, 'The highest hill on Lemnos. The play says only “the rock of Hermes on Lemnos”, and nobody knows which rock.', 'lemnos'),
+  site('ida-west', 'Ida, west top', 'Ἴδη', 39.705, 26.83, 1764, 700, 'The play says only “Ida”. This second top, two and a half kilometres west of the summit and only a few metres lower, looks out to the whole length of Lemnos.', 'ida'),
+  site('ida', 'Ida, summit', 'Ἴδη', 39.703, 26.86, 1774, 2000, 'The very top. It looks like the obvious place for a fire, but the west top stands between it and most of Lemnos, Cape Plaka included.', 'ida'),
+  site('lemnos', 'Lemnos, north', 'Λῆμνος', 39.965, 25.1, 430, 6000, 'The highest hill on Lemnos. The play says only “the rock of Hermes on Lemnos”.', 'lemnos'),
   site('lemnos-south', 'Lemnos, south', 'Λῆμνος', 39.83, 25.2, 320, 7000, 'The southern hills of Lemnos, nearer to Ida.', 'lemnos'),
+  site('plaka', 'Cape Plaka', 'Ἑρμαῖον', 40.034, 25.443, 55, 600, 'The north-east tip of Lemnos, and the usual guess for the play’s “rock of Hermes”. It is surprisingly low.', 'lemnos'),
   site('athos', 'Mount Athos', 'Ἄθως', 40.157, 24.327, 2033, 3000, 'A lone peak of 2,000 metres standing in the sea.'),
   site('skopelos', 'Skopelos', 'Πεπάρηθος', 39.137, 23.69, 681, 4000, 'Not in the play as we have it. A line is lost just after Athos, and Oliver Taplin suggests that it named an island here.'),
   site('dirphys', 'Mount Dirphys', 'Μάκιστος', 38.624, 23.845, 1743, 3000, 'The highest mountain on Euboea, and one guess at what the play calls Makistos.', 'makistos'),

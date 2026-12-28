@@ -32,7 +32,7 @@ describe.runIf(real)('the play on real ground', () => {
     expect(minutes).toBeLessThan(105);
   });
 
-  it('hides the summit of Ida from Lemnos, but not its western shoulder', () => {
+  it('hides the summit of Ida from north-west Lemnos, but not its west top', () => {
     const summit = see('ida', 'lemnos');
     expect(summit.blocked).toBe(true);
     expect(summit.pinch.at).toBeGreaterThan(2000);
@@ -43,10 +43,15 @@ describe.runIf(real)('the play on real ground', () => {
     expect(see('ida-west', 'lemnos', { ...DEFAULT_NIGHT, bending: 0 }).blocked).toBe(false);
   });
 
-  it('lets the shoulder see Troy, which the summit cannot', () => {
-    const troy = t.highestNear(TROY, 600);
-    expect(sight(t, troy, stationAt(t, 'ida-west'), DEFAULT_NIGHT).blocked).toBe(false);
-    expect(sight(t, troy, stationAt(t, 'ida'), DEFAULT_NIGHT).blocked).toBe(true);
+  it('works through Cape Plaka, but only from the west top', () => {
+    expect(see('ida', 'plaka').blocked).toBe(true);
+    expect(see('ida-west', 'plaka').blocked).toBe(false);
+    expect(see('plaka', 'athos').blocked).toBe(false);
+  });
+
+  it('lets the west top see Troy', () => {
+    // Not claimed of the summit either way: on 30 m terrain it misses by only a few metres.
+    expect(sight(t, t.highestNear(TROY, 600), stationAt(t, 'ida-west'), DEFAULT_NIGHT).blocked).toBe(false);
   });
 
   it('still hides the summit if the radar has it 15 m too low', () => {
