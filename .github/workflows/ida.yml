@@ -1,0 +1,24 @@
+name: Closer look at Ida
+
+# The numbers in the note, from full-resolution GLO-30. Run by hand, or when the script changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/ida.ts, .github/workflows/ida.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run ida
