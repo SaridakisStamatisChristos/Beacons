@@ -87,7 +87,7 @@ figcaption, .fine { color: var(--mist); font-size: 0.92rem; line-height: 1.35; m
   #map { flex: 1 1 0; height: auto; min-height: 0; }
   .stage header { padding: 0.75rem 1rem 0.75rem 1.5rem; }
   h1 { font-size: 2.2rem; }
-  .card { position: absolute; left: 1.5rem; top: 5.5rem; width: 23rem; border: 1px solid var(--line); }
+  .card { position: absolute; right: 1.25rem; bottom: 7.5rem; width: 21rem; border: 1px solid var(--line); }
   .dock { grid-template-columns: 1fr auto; align-items: center; padding: 1rem 1.5rem; }
   .dock p { min-height: 0; }
   .page { padding: 2rem 1.75rem 4rem; }
