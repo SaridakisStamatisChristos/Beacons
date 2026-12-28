@@ -1,0 +1,32 @@
+{
+  "name": "beacons",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Could the fires in Aeschylus's Agamemnon really have carried the news from Troy to Argos in one night?",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "terrain": "node scripts/terrain.ts",
+    "report": "node scripts/report.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/alegreya": "^6.0.1",
+    "@fontsource/alegreya-sans": "^6.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "geotiff": "^3.0.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
