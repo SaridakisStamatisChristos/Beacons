@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { hasTerrain, loadTerrain } from '../scripts/load.ts';
 import { Chain, DEFAULT_NIGHT, stationAt } from '../src/chain/chain.ts';
 import { fewestFires, peaks } from '../src/chain/solver.ts';
-import { SITES } from '../src/chain/stations.ts';
+import { SITES, TROY } from '../src/chain/stations.ts';
 import { sight } from '../src/physics/sight.ts';
 
 const terrain = hasTerrain() ? loadTerrain() : null;
@@ -17,7 +17,7 @@ describe.runIf(real)('the play on real ground', () => {
   const t = terrain as NonNullable<typeof terrain>;
   const see = (a: string, b: string, night = DEFAULT_NIGHT) => sight(t, stationAt(t, a), stationAt(t, b), night);
 
-  it.each(SITES.map((s) => [s.name, s] as const))('finds %s at its surveyed height', (_, s) => {
+  it.each(SITES.map((s) => [s.name, s] as const))('finds %s at its height on the map', (_, s) => {
     const h = stationAt(t, s.id).height;
     expect(h).toBeLessThan(s.height + 15);
     expect(h).toBeGreaterThan(s.height - 40);
@@ -43,6 +43,19 @@ describe.runIf(real)('the play on real ground', () => {
     expect(see('ida-west', 'lemnos', { ...DEFAULT_NIGHT, bending: 0 }).blocked).toBe(false);
   });
 
+  it('lets the shoulder see Troy, which the summit cannot', () => {
+    const troy = t.highestNear(TROY, 600);
+    expect(sight(t, troy, stationAt(t, 'ida-west'), DEFAULT_NIGHT).blocked).toBe(false);
+    expect(sight(t, troy, stationAt(t, 'ida'), DEFAULT_NIGHT).blocked).toBe(true);
+  });
+
+  it('still hides the summit if the radar has it 15 m too low', () => {
+    // The map says 1,774 m and the terrain a little less. Lifting only the fire, and not the shoulder, is generous.
+    const s = see('ida', 'lemnos');
+    const lift = 15 * (1 - s.pinch.at / s.metres);
+    expect(s.clearance + lift).toBeLessThan(0);
+  });
+
   it('clears the long leap from Athos by more than a kilometre', () => {
     const leap = see('athos', 'dirphys');
     expect(leap.metres / 1000).toBeCloseTo(175, -0.5);
@@ -57,11 +70,16 @@ describe.runIf(real)('the play on real ground', () => {
     expect(m.metres - m.pinch.at).toBeLessThan(3000);
   });
 
-  it('finds a shorter chain than the play’s', () => {
+  it('needs only four fires: Ida, Athos, Parnassos, Argos', () => {
     const all = peaks(t);
     expect(all.length).toBeGreaterThan(150);
     const r = fewestFires(t, stationAt(t, 'ida-west'), stationAt(t, 'argos'), DEFAULT_NIGHT, all);
     expect(r?.stops.length).toBeLessThan(9);
+    expect(r?.stops).toHaveLength(4);
+    for (const [i, id] of [[1, 'athos'], [2, 'parnassos']] as const) {
+      expect(r?.stops[i]?.lat).toBeCloseTo(stationAt(t, id).lat, 2);
+      expect(r?.stops[i]?.lon).toBeCloseTo(stationAt(t, id).lon, 2);
+    }
     r?.stops.slice(1).forEach((s, i) => expect(sight(t, r.stops[i] as typeof s, s, DEFAULT_NIGHT).seen).toBe(true));
   });
 });

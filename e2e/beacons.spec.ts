@@ -66,7 +66,7 @@ test.describe('without animation', () => {
     const chosen = await page.locator('#card h3').innerText();
     await page.mouse.move(x, y);
     await page.mouse.down();
-    await page.mouse.move(x + 30, y + 24, { steps: 6 });
+    await page.mouse.move(x + box.width * 0.14, y + box.height * 0.1, { steps: 6 });
     await page.mouse.up();
     await expect(page.locator('#card h3')).not.toHaveText(chosen);
     await expect(page.locator('#list li')).toHaveCount(8);
