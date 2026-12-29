@@ -132,3 +132,24 @@ console.log('\nHOW ROBUST: raise the summit alone, or lower the ridge alone, and
 for (const [name, q] of [['Cape Plaka tip', spots['Cape Plaka tip']], ['Cape Plaka highest', spots['Cape Plaka (NE), highest within 3 km']], ['Skopia', spots['Lemnos Skopia (NW)']]] as [string, High][]) {
   for (let up = 0; up <= 60; up += 1) if (look(summit, q, { ...USUAL, up }).clearance >= 0) { console.log(`  ${name}: flame must stand ${up} m above the summit to be seen`); break; }
 }
+
+/** Schliemann in 1881 saw Hisarlik, Lemnos and Athos from the top he called Sarikis (Troja, 1884, 333). Which tops allow that? */
+console.log('\nSCHLIEMANN: every top of Ida above 1600 m, and what it sees (usual, generous; then share of places within 150 m)');
+{
+  const tops: High[] = [];
+  for (let lat = 39.66; lat < 39.74; lat += 0.002) for (let lon = 26.77; lon < 26.94; lon += 0.0025) {
+    const h = highest({ lat, lon }, 350);
+    const peak = highest(h, 350);
+    if (peak.h > 1600 && distance(peak, h) < 1 && tops.every((x) => distance(x, h) > 300)) tops.push(h);
+  }
+  const views = ['Hisarlik', 'Lemnos Skopia (NW)', 'Lemnos south', 'Cape Plaka (NE), highest within 3 km', 'Athos'];
+  for (const t of tops.sort((a, b) => b.h - a.h)) {
+    const near = [t, ...top(t, 150, 25)];
+    const seen = views.map((v) => {
+      const q = spots[v] as High;
+      const mark = (s: Setup): string => (look(t, q, s).clearance >= 0 ? 'y' : 'n');
+      return `${v.split(' ').slice(0, 2).join(' ')} ${mark(USUAL)}${mark(GENEROUS)} ${near.filter((n) => sees(n, q, USUAL, 60)).length}/${near.length}`;
+    });
+    console.log(`  TOP ${t.h.toFixed(0)} m ${t.lat.toFixed(4)},${t.lon.toFixed(4)}, ${distance(t, summit).toFixed(0)} m from the summit | ${seen.join(' | ')}`);
+  }
+}
