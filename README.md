@@ -21,7 +21,7 @@ On a clear night, with fires five metres wide, **it works**, in about an hour an
 
 *Five-metre fires, air clear to 100 km by day. The clearance leaves out the first and last 4 km, which are the slopes one is standing on.*
 
-- **It matters where on Ida.** The mountain has two tops 2.4 km apart, the western only about 5 m lower. The western one hides the true summit from Cape Plaka, the usual candidate for the "rock of Hermes", and from the high north-west of Lemnos. From the western top both are in view. The summit can still be seen from the island's southern hills.
+- **It matters where on Ida.** The mountain has two tops 2.4 km apart, the western only about 5 m lower. The western one hides the true summit from Cape Plaka, the usual candidate for the "rock of Hermes", and from the high north-west of Lemnos. From the western top both are in view. So is Cape Plaka from a third top, only 800 m north of the summit and about 8 m lower: the highest point is the exception, not the rule. The summit can still be seen from the island's southern hills.
 - **Cape Plaka works.** It is only about 55 m high, but it sees both Ida's west top and Athos.
 
   ![Profile of Ida, and a map of Lemnos showing where a fire could be passed on to Athos](docs/ida-lemnos.png)
