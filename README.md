@@ -24,6 +24,8 @@ On a clear night, with fires five metres wide, **it works**, in about an hour an
 - **It matters where on Ida.** The mountain has two tops 2.4 km apart, the western only about 5 m lower. The western one hides the true summit from Cape Plaka, the usual candidate for the "rock of Hermes", and from the high north-west of Lemnos. From the western top both are in view. The summit can still be seen from the island's southern hills.
 - **Cape Plaka works.** It is only about 55 m high, but it sees both Ida's west top and Athos.
 
+  ![Profile of Ida, and a map of Lemnos showing where a fire could be passed on to Athos](docs/ida-lemnos.png)
+
   These two points were checked on 30 m terrain (`npm run ida`). The 90 m grid behind the page is a little too coarse near the summit: it wrongly hides the southern hills as well, by 2 m.
 - **The leap from Athos is fine.** It has been doubted for its length, but nothing stands in the way. It needs clean air, not a taller mountain.
 - **It has to be Argos.** Homer puts Agamemnon at Mycenae, but the mountain behind Mycenae hides Arachnaion. Aeschylus moved the palace, and his chain needs it there. (Visitors on foot noticed this [more than a century ago](https://upload.wikimedia.org/wikipedia/commons/a/a1/The_Agamemnon_of_Aeschylus,_with_notes_and_a_metrical_table_%28IA_ag00amemnonofaeschaescrich%29.pdf).)

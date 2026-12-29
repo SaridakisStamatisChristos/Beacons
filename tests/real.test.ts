@@ -55,7 +55,7 @@ describe.runIf(real)('the play on real ground', () => {
   });
 
   it('still hides the summit if the radar has it 15 m too low', () => {
-    // The map says 1,774 m and the terrain a little less. Lifting only the fire, and not the shoulder, is generous.
+    // The map says 1,774 m and the terrain a little less. Lifting only the fire, and not the west top, is generous.
     const s = see('ida', 'lemnos');
     const lift = 15 * (1 - s.pinch.at / s.metres);
     expect(s.clearance + lift).toBeLessThan(0);
